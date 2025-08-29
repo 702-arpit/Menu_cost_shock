@@ -1,0 +1,20 @@
+{"scenario":"Tomato sauce is up 15% and tomato cubes are up by $0.30 per unit. Lead time threshold is 5."}
+{"scenario":"00_flour is up by $0.20 and shipments are delayed by 7 days. Lead time threshold is 5."}
+{"scenario":"Mozzarella fior di latte deliveries are delayed by 4 days. Lead time threshold is 3."}
+{"scenario":"Olive oil costs decreased by 8% this week."}
+{"scenario":"Egg yolk deliveries are delayed by 10 days — do substitutions apply?"}
+{"scenario":"Kalamata olives increased by $0.25 per unit and deliveries are delayed by 6 days. Threshold is 4."}
+{"scenario":"Arugula prices dropped by 10% across suppliers."}
+{"scenario":"00_flour is 5% cheaper this month."}
+{"scenario":"The price of tomatoes has increased by 22% and flour shipments are delayed by 6 days. Lead time threshold is 5."}
+{"scenario":"Mozzarella fior di latte up 12% and basil up 8%; imported olive oil arriving 4 days late; threshold is 3 days."}
+{"scenario":"Tomato sauce deliveries are delayed by 10 days — will substitutions kick in?"}
+{"scenario":"Cremini mushrooms increased by 6%; 00_flour shipments delayed by 3 days. Threshold is 2."}
+{"scenario":"Switch to budget olive oil: olive oil -$0.50 per unit; tomato sauce up 10%."}
+{"scenario":"Arugula up 12% while mozzarella fior di latte down 5%. Lead time threshold 5."}
+{"scenario":"Supply shock: olive oil +18% and tomato cubes +7% this month."}
+{"scenario":"Promo month: arugula -15% and cremini -$0.10 per unit."}
+{"scenario":"00_flour price +3% and lead time +2 days; threshold is 3."}
+{"scenario":"Egg yolk up 20% and delayed by 7 days — check carbonara exposure. Threshold 5."}
+{"scenario":"Tomato sauce -5% and mozzarella fior di latte delayed 6 days. Lead time threshold 5."}
+{"scenario":"Kalamata olives delayed 10 days and olive oil +5% — pasta impact?"}

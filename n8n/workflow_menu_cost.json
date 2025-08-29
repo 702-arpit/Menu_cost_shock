@@ -1,0 +1,107 @@
+{
+  "name": "Menu Cost Shock & Substitution Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scenario",
+        "options": {}
+      },
+      "id": "WebhookIn",
+      "name": "Webhook In (POST /scenario)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/analyze",
+        "jsonParameters": true,
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"scenario\": $json[\"scenario\"] } }}",
+        "responseFormat": "json",
+        "options": {},
+        "optionsJson": {}
+      },
+      "id": "HTTP_Analyze",
+      "name": "HTTP → Analyze",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [450, 200]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "ReturnData",
+      "name": "Return Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyDay",
+              "hour": 8
+            }
+          ]
+        }
+      },
+      "id": "CronDaily",
+      "name": "Cron Daily 8am",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [200, 450]
+    },
+    {
+      "parameters": {
+        "functionCode": "const samples = [\n  \"The price of tomatoes has increased by 22% and flour shipments are delayed by 6 days. Lead time threshold is 5.\",\n  \"Cheese costs are up 12% and basil up 8%. Also, imported olive oil is arriving 4 days late; threshold is 3 days.\",\n  \"Arugula shipments delayed by 7 days; threshold 5. Any substitutions for salads?\"\n];\nreturn samples.map(s => ({ json: { scenario: s } }));"
+      },
+      "id": "FnScenarios",
+      "name": "Function → Sample Scenarios",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 450]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/analyze",
+        "jsonParameters": true,
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"scenario\": $json[\"scenario\"] } }}",
+        "responseFormat": "json",
+        "options": {},
+        "optionsJson": {}
+      },
+      "id": "HTTP_Analyze_Cron",
+      "name": "HTTP → Analyze (Cron)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [700, 450]
+    }
+  ],
+  "connections": {
+    "Webhook In (POST /scenario)": {
+      "main": [[{ "node": "HTTP → Analyze", "type": "main", "index": 0 }]]
+    },
+    "HTTP → Analyze": {
+      "main": [[{ "node": "Return Response", "type": "main", "index": 0 }]]
+    },
+    "Cron Daily 8am": {
+      "main": [[{ "node": "Function → Sample Scenarios", "type": "main", "index": 0 }]]
+    },
+    "Function → Sample Scenarios": {
+      "main": [[{ "node": "HTTP → Analyze (Cron)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "instanceId": "menu-cost-bot-ollama32"
+  }
+}
